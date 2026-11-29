@@ -2,23 +2,24 @@
   "name": "Resolución de Modelo de Transporte - UDM",
   "short_name": "Modelo Transporte",
   "description": "Aplicación para resolver problemas de Modelo de Transporte (Esquina Noroeste, Costo Mínimo, Vogel y MODI).",
-  "start_url": "index.html",
+  "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7f6",
   "theme_color": "#145342",
   "orientation": "any",
   "icons": [
     {
-      "src": "https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f4ca.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "https://raw.githubusercontent.com/google/material-design-icons/master/png/action/calculate/materialicons/48dp/2x/baseline_calculate_black_48dp.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
   ]
-}  
+}
