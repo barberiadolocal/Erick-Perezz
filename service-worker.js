@@ -1,13 +1,14 @@
-const CACHE_NAME = 'modelo-transporte-udm-v1';
+const CACHE_NAME = 'modelo-transporte-udm-v2';
 const ARCHIVOS_CACHE = [
     './',
     './index.html',
     './styles.css',
     './script.js',
-    './manifest.json'
+    './manifest.json',
+    './icon-192.png',
+    './icon-512.png'
 ];
 
-// Instalación y guardado en caché de los archivos locales
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
@@ -16,7 +17,6 @@ self.addEventListener('install', event => {
     );
 });
 
-// Activación y limpieza de versiones anteriores de caché
 self.addEventListener('activate', event => {
     event.waitUntil(
         caches.keys().then(keys => {
@@ -28,7 +28,6 @@ self.addEventListener('activate', event => {
     );
 });
 
-// Estrategia Cache-First con respaldo de red (permite funcionar offline)
 self.addEventListener('fetch', event => {
     event.respondWith(
         caches.match(event.request)
