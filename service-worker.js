@@ -1,4 +1,4 @@
-const CACHE_NAME = 'modelo-transporte-udm-v3';
+const CACHE_NAME = 'modelo-transporte-udm-v4';
 const ARCHIVOS_CACHE = [
     './',
     './index.html',
@@ -45,4 +45,4 @@ self.addEventListener('fetch', event => {
                 }
             })
     );
-}); 
+});
