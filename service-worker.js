@@ -1,12 +1,10 @@
-const CACHE_NAME = 'modelo-transporte-udm-v2';
+const CACHE_NAME = 'modelo-transporte-udm-v3';
 const ARCHIVOS_CACHE = [
     './',
     './index.html',
     './styles.css',
     './script.js',
-    './manifest.json',
-    './icon-192.png',
-    './icon-512.png'
+    './manifest.json'
 ];
 
 self.addEventListener('install', event => {
@@ -47,4 +45,4 @@ self.addEventListener('fetch', event => {
                 }
             })
     );
-});   
+});

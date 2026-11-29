@@ -1,43 +1,79 @@
 <!DOCTYPE html>
 <html lang="es">
-<body style="font-family: sans-serif; text-align: center; padding: 30px;">
-    <h2>Generador de Íconos PNG para tu PWA</h2>
-    <p>Haz clic en ambos botones para descargar los íconos y guárdalos en la misma carpeta de tu proyecto:</p>
-    <button onclick="descargar(192)" style="padding: 12px 20px; font-size: 16px; cursor: pointer;">Descargar icon-192.png</button>
-    <button onclick="descargar(512)" style="padding: 12px 20px; font-size: 16px; cursor: pointer;">Descargar icon-512.png</button>
-    <br><br>
-    <canvas id="canvas"></canvas>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#145342">
+    <title>Solución - Modelo de Transporte</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/2920/2920277.png">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería gratuita para leer números desde imágenes (OCR) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <div class="encabezado-academico">
+            <span class="badge-institucion">Universidad de Managua (UDM)</span>
+            <span class="badge-turno">Turno Dominical</span>
+        </div>
+        <h1>Resolución de Modelo de Transporte</h1>
+        
+        <div class="info-estudiante">
+            <h2>Información del Estudiante</h2>
+            <p><strong>Nombre Completo:</strong> Erick Manuel Pérez Mendoza.</p>
+            <p><strong>Grupo de Clase:</strong> DI12C.</p>
+            <p><strong>Institución:</strong> Universidad de Managua (UDM).</p>
+            <p><strong>Turno:</strong> Turno Dominical.</p>
+        </div>
 
+        <!-- Sección para subir foto del ejercicio -->
+        <div class="seccion-foto">
+            <h2>Cargar Ejercicio desde Imagen (Opcional)</h2>
+            <p class="texto-ayuda">Seleciona un archivo. Luego verifica los números en la tabla.</p>
+            <div class="controles-foto">
+                <input type="file" id="input-imagen" accept="image/*">
+                <button type="button" class="btn-secundario" onclick="extraerDatosDeImagen()">📷 Extraer Números</button>
+            </div>
+            <p id="estado-ocr"></p>
+            <img id="vista-previa" alt="Vista previa del ejercicio">
+        </div>
+
+        <!-- Controles para cambiar tamaño de la matriz -->
+        <h2>Matriz de Costos, Oferta y Demanda</h2>
+        <div class="controles-matriz">
+            <label>Orígenes (Filas): 
+                <input type="number" id="num-origenes" min="2" max="8" value="3" class="input-dim">
+            </label>
+            <label>Destinos (Columnas): 
+                <input type="number" id="num-destinos" min="2" max="8" value="3" class="input-dim">
+            </label>
+            <button type="button" class="btn-secundario" onclick="generarTabla()">Actualizar Tabla</button>
+        </div>
+
+        <div class="tabla-scroll">
+            <table id="tabla-entrada">
+                <!-- Se genera automáticamente con tus datos iniciales -->
+            </table>
+        </div>
+
+        <button class="btn-resolver" onclick="mostrarResultados()">Resolver Problema</button>
+
+        <div id="resultados">
+            <!-- Aquí JavaScript insertará automáticamente todos los pasos, esquema PL, matriz e informe de resultados -->
+        </div>
+    </div>
+
+    <!-- Aquí conectamos el archivo JavaScript -->
+    <script src="script.js"></script>
+
+    <!-- Registro del Service Worker para PWA -->
     <script>
-        function descargar(size) {
-            const canvas = document.getElementById('canvas');
-            canvas.width = size;
-            canvas.height = size;
-            const ctx = canvas.getContext('2d');
-
-            // Fondo verde institucional (#145342)
-            ctx.fillStyle = '#145342';
-            ctx.fillRect(0, 0, size, size);
-
-            // Cuadrícula de matriz blanca
-            ctx.strokeStyle = '#ffffff';
-            ctx.lineWidth = size * 0.055;
-            const pad = size * 0.20;
-            const w = size - pad * 2;
-            ctx.strokeRect(pad, pad, w, w);
-
-            ctx.lineWidth = size * 0.045;
-            for (let i = 1; i <= 2; i++) {
-                let pos = pad + (w / 3) * i;
-                ctx.beginPath(); ctx.moveTo(pad, pos); ctx.lineTo(pad + w, pos); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(pos, pad); ctx.lineTo(pos, pad + w); ctx.stroke();
-            }
-
-            const enlace = document.createElement('a');
-            enlace.download = `icon-${size}.png`;
-            enlace.href = canvas.toDataURL('image/png');
-            enlace.click();
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js');
+            });
         }
     </script>
 </body>
-</html>   
+</html>
