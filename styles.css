@@ -1,0 +1,277 @@
+body {
+    font-family: 'Verdana', 'Geneva', sans-serif;
+    background: #f5f7f6;
+    color: #1f2933;
+    margin: 0;
+    padding: 24px 16px;
+}
+.container {
+    max-width: 920px;
+    margin: auto;
+    background: #ffffff;
+    padding: 34px 36px;
+    border-radius: 18px;
+    border: 1px solid #d5dfd9;
+    box-shadow: 0 10px 28px rgba(20, 83, 66, 0.08);
+}
+.encabezado-academico {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 2px solid #e2ebe6;
+}
+.badge-institucion {
+    background-color: #145342;
+    color: #ffffff;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+.badge-turno {
+    background-color: #e6f2ed;
+    color: #145342;
+    border: 1px solid #145342;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+h1, h2, h3 { 
+    text-align: center; 
+    color: #145342;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    letter-spacing: 0.2px;
+}
+h1 {
+    font-size: 1.85em;
+    margin-top: 4px;
+    margin-bottom: 20px;
+}
+.tabla-scroll {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #cbd8d1;
+}
+th, td {
+    border: 1px solid #d8e2dc;
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+    color: #1f2933;
+}
+th { 
+    background-color: #e6f2ed;
+    color: #145342;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    font-weight: bold;
+}
+.costo {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 0.78em;
+    color: #b45309;
+    font-weight: bold;
+}
+.asignacion-celda {
+    font-size: 1.15em;
+    font-weight: bold;
+    color: #145342;
+    margin-top: 8px;
+    display: inline-block;
+}
+.celda-activa {
+    background-color: #eaf6f0;
+}
+.celda-ficticia {
+    background-color: #fef6d8;
+}
+.btn-resolver {
+    display: block;
+    width: 260px;
+    margin: 28px auto;
+    background-color: #145342;
+    color: #ffffff;
+    padding: 13px 22px;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    text-align: center;
+    box-shadow: 0 6px 14px rgba(20, 83, 66, 0.2);
+}
+.btn-resolver:hover { background-color: #0e3c30; }
+.btn-secundario {
+    background-color: #ffffff;
+    color: #145342;
+    border: 1.5px solid #145342;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+}
+.btn-secundario:hover {
+    background-color: #145342;
+    color: #ffffff;
+}
+#resultados {
+    display: none;
+    margin-top: 24px;
+    padding: 22px;
+    background-color: #f9fbfa;
+    border: 1px solid #cbd8d1;
+    border-top: 5px solid #145342;
+    border-radius: 14px;
+    color: #1f2933;
+}
+.info-estudiante {
+    margin-top: 18px;
+    margin-bottom: 26px;
+    padding: 20px 24px;
+    background-color: #f7faf8;
+    border: 1px solid #c5d4cb;
+    border-left: 5px solid #145342;
+    border-radius: 12px;
+}
+.info-estudiante p { 
+    margin: 7px 0; 
+    font-size: 16px; 
+    color: #1f2933;
+}
+/* Sección de imagen y controles de matriz */
+.seccion-foto {
+    background-color: #f7faf8;
+    border: 1.5px dashed #145342;
+    border-radius: 14px;
+    padding: 18px;
+    margin-bottom: 26px;
+    text-align: center;
+}
+.texto-ayuda {
+    font-size: 0.9em;
+    color: #4b5563;
+}
+.controles-foto, .controles-matriz {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 14px 0;
+}
+#vista-previa {
+    display: none;
+    max-width: 100%;
+    max-height: 220px;
+    margin: 12px auto 0;
+    border-radius: 10px;
+    border: 1px solid #145342;
+}
+#estado-ocr {
+    color: #b45309;
+    font-weight: bold;
+    min-height: 20px;
+}
+/* Casillas editables */
+.input-nombre {
+    width: 78px;
+    background-color: #ffffff;
+    color: #1f2933;
+    border: 1px solid #9fb3a8;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px;
+}
+.input-costo {
+    width: 52px;
+    background-color: #ffffff;
+    color: #b45309;
+    border: 1px solid #9fb3a8;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px;
+}
+.input-od, .input-dim {
+    width: 62px;
+    background-color: #ffffff;
+    color: #145342;
+    border: 1.5px solid #145342;
+    border-radius: 6px;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px;
+}
+.bloque-paso {
+    background-color: #ffffff;
+    border: 1px solid #d5dfd9;
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 22px;
+    box-shadow: 0 4px 12px rgba(20, 83, 66, 0.04);
+}
+.bloque-optimo {
+    border: 2px solid #145342;
+}
+.etiqueta-balance {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background-color: #e6f2ed;
+    border: 1px solid #145342;
+    color: #145342;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+/* Esquema PL y Tarifas/Informe de Resultado */
+.esquema-pl {
+    background-color: #f7faf8;
+    border: 1px solid #c5d4cb;
+    border-radius: 12px;
+    padding: 18px;
+    margin: 15px 0;
+}
+.esquema-pl p {
+    margin: 8px 0;
+    line-height: 1.55;
+}
+.formula-linea {
+    font-family: 'Lucida Console', 'Courier New', monospace;
+    background-color: #eaf2ee;
+    padding: 7px 12px;
+    border-radius: 8px;
+    display: block;
+    margin: 6px 0;
+    color: #145342;
+}
+.informe-resultado {
+    background-color: #f7faf8;
+    border-left: 5px solid #145342;
+    border-radius: 10px;
+    padding: 18px;
+    margin-top: 15px;
+}
+.informe-resultado ul {
+    margin: 8px 0;
+    padding-left: 22px;
+}
+.informe-resultado li {
+    margin: 6px 0;
+}

@@ -1,0 +1,18 @@
+{
+  "name": "Resolución de Modelo de Transporte - UDM",
+  "short_name": "Modelo Transporte",
+  "description": "Aplicación para resolver problemas de Modelo de Transporte (Esquina Noroeste, Costo Mínimo, Vogel y MODI).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7f6",
+  "theme_color": "#145342",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%23145342'/%3E%3Crect x='96' y='112' width='320' height='288' rx='24' fill='none' stroke='%23ffffff' stroke-width='28'/%3E%3Cline x1='96' y1='208' x2='416' y2='208' stroke='%23ffffff' stroke-width='24'/%3E%3Cline x1='96' y1='304' x2='416' y2='304' stroke='%23ffffff' stroke-width='24'/%3E%3Cline x1='202' y1='112' x2='202' y2='400' stroke='%23ffffff' stroke-width='24'/%3E%3Cline x1='310' y1='112' x2='310' y2='400' stroke='%23ffffff' stroke-width='24'/%3E%3C/svg%3E",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
